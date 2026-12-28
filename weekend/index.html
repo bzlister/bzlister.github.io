@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three winter weekends from Orange, CA</title>
+<meta name="description" content="Big Bear, Julian and Anza-Borrego, or Santa Barbara and Solvang: what each weekend is like, with photos and driving distances from Orange, CA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sign: #00573f;
+    --road: #23303a;
+    --muted: #52616d;
+    --sky: #dfeaf1;
+    --paper: #ffffff;
+    --line: #b9c8d2;
+    --accent: var(--sign);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--road);
+    font: 400 1.0625rem/1.6 Overpass, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: inherit; text-underline-offset: .18em; }
+  a:focus-visible { outline: 3px solid #f2b705; outline-offset: 3px; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Opening: a highway mileage sign that is also the page menu */
+  .top { background: var(--sky); padding: 3rem 0 3.5rem; }
+  .top .wrap { display: grid; gap: 2.25rem; }
+  h1 { font-size: clamp(2.3rem, 7vw, 4rem); font-weight: 800; line-height: 1.04; letter-spacing: -.025em; margin: 0 0 1rem; text-wrap: balance; }
+  .top p { margin: 0; max-width: 36rem; }
+  .sign {
+    background: var(--sign);
+    color: #fff;
+    border-radius: 14px;
+    padding: 7px;
+  }
+  .sign ul {
+    list-style: none; margin: 0; padding: .7rem 1.1rem;
+    border: 3px solid #fff; border-radius: 9px;
+  }
+  .sign a {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    padding: .42rem 0; text-decoration: none;
+    font-size: clamp(1.3rem, 5.4vw, 1.9rem); font-weight: 600; line-height: 1.2;
+  }
+  .sign a:hover .place { text-decoration: underline; text-decoration-thickness: 2px; }
+  .sign .miles { font-variant-numeric: tabular-nums; }
+  .note { font-size: .9rem; color: var(--muted); }
+  .top .note { margin-top: .8rem; }
+
+  /* Destinations */
+  .trip { padding: 4rem 0 1rem; scroll-margin-top: 0; }
+  #big-bear { --accent: #1d5c8a; }
+  #julian-anza-borrego { --accent: #96501a; }
+  #santa-barbara-solvang { --accent: #a32638; }
+  h2 { font-size: clamp(1.85rem, 5vw, 2.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; color: var(--accent); text-wrap: balance; }
+  .lede { font-size: 1.2rem; line-height: 1.5; max-width: 42rem; margin: 0 0 1.75rem; }
+
+  .photos { display: grid; gap: 1.25rem; }
+  figure { margin: 0; min-width: 0; }
+  figure img { display: block; width: 100%; height: auto; background: var(--sky); }
+  .photos figure:not(.lead) img { aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { font-size: .9rem; line-height: 1.45; padding-top: .5rem; }
+  figcaption small { display: block; font-size: .8125rem; color: var(--muted); }
+
+  .detail { display: grid; gap: 1.5rem 3rem; padding-top: 2rem; }
+  .detail h3 { font-size: 1.15rem; font-weight: 800; margin: 0 0 .5rem; }
+  .detail ul { margin: 0; padding-left: 1.1rem; }
+  .detail li { margin-bottom: .5rem; }
+  .detail li::marker { color: var(--accent); }
+
+  .drive { border-top: 3px solid var(--accent); margin-top: 1.5rem; padding-top: .9rem; }
+  .drive p { margin: 0 0 .35rem; }
+
+  footer { margin-top: 4rem; background: var(--sky); padding: 2.25rem 0; }
+  footer p { margin: 0 0 .7rem; max-width: 46rem; font-size: .9rem; }
+
+  @media (min-width: 760px) {
+    .top { padding: 5rem 0; }
+    .top .wrap { grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem; }
+    .photos { grid-template-columns: 1fr 1fr; }
+    .photos .lead { grid-column: 1 / -1; }
+    .photos .lead img { aspect-ratio: 2 / 1; object-fit: cover; }
+    .detail { grid-template-columns: 1fr 1fr; }
+    .trip { padding-top: 5.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<script>
+  // Uses your copy in weekend/images/ if it exists, otherwise loads the photo from Wikimedia Commons.
+  function useBackup(img) {
+    img.onerror = null;
+    img.src = img.dataset.backup;
+  }
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Three winter weekends from Orange, CA</h1>
+      <p>Snow in the mountains, a quiet desert, or wine and the coast. Each one is close enough to leave on Friday and be home by Sunday night.</p>
+    </div>
+    <div>
+      <nav class="sign" aria-label="Destinations and miles from Orange, CA">
+        <ul>
+          <li><a href="#big-bear"><span class="place">Big Bear Lake</span><span class="miles">87</span></a></li>
+          <li><a href="#julian-anza-borrego"><span class="place">Julian</span><span class="miles">115</span></a></li>
+          <li><a href="#santa-barbara-solvang"><span class="place">Santa Barbara</span><span class="miles">126</span></a></li>
+          <li><a href="#julian-anza-borrego"><span class="place">Borrego Springs</span><span class="miles">129</span></a></li>
+          <li><a href="#santa-barbara-solvang"><span class="place">Solvang</span><span class="miles">160</span></a></li>
+        </ul>
+      </nav>
+      <p class="note">One-way driving miles from Orange. Tap a place to jump to it.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="trip" id="big-bear">
+    <h2>Big Bear</h2>
+    <p class="lede">The snow weekend: cabins, fireplaces and a busy ski-town village beside a mountain lake.</p>
+
+    <div class="photos">
+      <figure class="lead">
+        <img src="images/big-bear-lake.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Big_bear.JPG/1280px-Big_bear.JPG" onerror="useBackup(this)" width="1280" height="960" alt="Snow on the boulder-lined shore of Big Bear Lake, with pines and lodges across the water">
+        <figcaption>Snow along the lakeshore
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Big_bear.JPG">Adrián Cerón</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></small></figcaption>
+      </figure>
+      <figure>
+        <img src="images/big-bear-village.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Big_Bear%2C_CA_%285279608362%29_%282%29.jpg/1280px-Big_Bear%2C_CA_%285279608362%29_%282%29.jpg" onerror="useBackup(this)" loading="lazy" width="1280" height="960" alt="Log-style shop with snow on its roof beside a frosted evergreen">
+        <figcaption>In town after a night of snow
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Big_Bear,_CA_(5279608362)_(2).jpg">John Murphy</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
+      </figure>
+      <figure>
+        <img src="images/big-bear-cabin.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Winter_cabin_in_California_%28Unsplash_LPS_zk5MsqA%29.jpg/1280px-Winter_cabin_in_California_%28Unsplash_LPS_zk5MsqA%29.jpg" onerror="useBackup(this)" loading="lazy" width="1280" height="805" alt="A-frame cabin among tall snow-covered pines">
+        <figcaption>A cabin in the pines
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Winter_cabin_in_California_(Unsplash_LPS_zk5MsqA).jpg">Yunxi Shi</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></small></figcaption>
+      </figure>
+    </div>
+
+    <div class="detail">
+      <div>
+        <h3>What to do</h3>
+        <ul>
+          <li>Ski or snowboard. One day ticket covers Snow Summit, Bear Mountain and Snow Valley.</li>
+          <li>Go snow tubing, which needs no experience and suits kids.</li>
+          <li>Snowshoe a quiet forest trail.</li>
+          <li>Visit the Big Bear Alpine Zoo, then walk the Village for dinner.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Before you go</h3>
+        <ul>
+          <li>Carry chains and check road conditions the morning you leave.</li>
+          <li>Book tubing sessions and cabins early around holidays.</li>
+          <li>Resorts make snow, so slopes can open even when the town is bare.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drive">
+      <p><strong>Drive:</strong> 87 miles, about 2 hr 15 min via CA-18. The route may include tolls.</p>
+      <p>The CA-38 route is longer, at 105 miles and about 2 hr 30 min.</p>
+    </div>
+  </section>
+
+  <section class="trip" id="julian-anza-borrego">
+    <h2>Julian and Anza-Borrego</h2>
+    <p class="lede">The quiet, scenic weekend: a small gold-rush town one day, wide-open desert the next.</p>
+
+    <div class="photos">
+      <figure class="lead">
+        <img src="images/anza-borrego-desert.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Anza-Borrego_Desert_State_Park_landscape_-_2022-12.jpg/1280px-Anza-Borrego_Desert_State_Park_landscape_-_2022-12.jpg" onerror="useBackup(this)" loading="lazy" width="1280" height="600" alt="Scrub-dotted desert floor with layers of hazy blue mountains behind it">
+        <figcaption>Anza-Borrego in December
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Anza-Borrego_Desert_State_Park_landscape_-_2022-12.jpg">John D.</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption>
+      </figure>
+      <figure>
+        <img src="images/julian-main-street.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Julian_5_main_street.jpg/1280px-Julian_5_main_street.jpg" onerror="useBackup(this)" loading="lazy" width="1280" height="581" alt="Old wooden storefronts with porch roofs along Main Street in Julian">
+        <figcaption>Main Street, Julian
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Julian_5_main_street.jpg">Seauton</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+      </figure>
+      <figure>
+        <img src="images/anza-borrego-wind-caves.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Wind_Caves_at_Anza-Borrego_Desert_State_Park.jpg/1280px-Wind_Caves_at_Anza-Borrego_Desert_State_Park.jpg" onerror="useBackup(this)" loading="lazy" width="1280" height="960" alt="Smooth sandstone hollowed into small caves and overhangs">
+        <figcaption>The Wind Caves
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Wind_Caves_at_Anza-Borrego_Desert_State_Park.jpg">RuggyBearLA</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption>
+      </figure>
+    </div>
+
+    <div class="detail">
+      <div>
+        <h3>What to do</h3>
+        <ul>
+          <li>Eat apple pie and browse the Main Street shops in Julian.</li>
+          <li>Tour an old gold mine or stop at a local winery.</li>
+          <li>Walk the Slot, a narrow canyon carved by flash floods.</li>
+          <li>See the giant metal sculptures around Borrego Springs, then stay out for the stars.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Before you go</h3>
+        <ul>
+          <li>Pack for two climates. Julian gets cold and sometimes snowy, and desert nights are chilly.</li>
+          <li>Fire damage has closed the first palm grove in Borrego Palm Canyon. The trail ends at an overlook (park notice checked December 28, 2026).</li>
+          <li>Many desert sights are on sand or dirt roads. Ask at the visitor center what your car can handle.</li>
+          <li>Wildflowers usually arrive in late winter or spring.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drive">
+      <p><strong>Drive to Julian:</strong> 115 miles, about 2 hr 10 min via I-15.</p>
+      <p><strong>Drive to Borrego Springs:</strong> 129 miles, about 2 hr 25 min via I-15. Both routes may include tolls.</p>
+    </div>
+  </section>
+
+  <section class="trip" id="santa-barbara-solvang">
+    <h2>Santa Barbara and Solvang</h2>
+    <p class="lede">The food and wine weekend: a relaxed beach city paired with a storybook Danish village.</p>
+
+    <div class="photos">
+      <figure class="lead">
+        <img src="images/santa-barbara-wharf.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Santa_Barbara%2C_California%2C_USA19.jpg/1280px-Santa_Barbara%2C_California%2C_USA19.jpg" onerror="useBackup(this)" loading="lazy" width="1280" height="853" alt="A wooden wharf over blue water, with palms and mountains behind Santa Barbara">
+        <figcaption>The Santa Barbara waterfront
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Santa_Barbara,_California,_USA19.jpg">dconvertini</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></small></figcaption>
+      </figure>
+      <figure>
+        <img src="images/santa-barbara-beach.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/View_of_Santa_Barbara%2C_California_from_the_Stearns_Wharf.jpg/1280px-View_of_Santa_Barbara%2C_California_from_the_Stearns_Wharf.jpg" onerror="useBackup(this)" loading="lazy" width="1280" height="960" alt="Sandy beach lined with palms, with mountains in the distance">
+        <figcaption>The beach from Stearns Wharf
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:View_of_Santa_Barbara,_California_from_the_Stearns_Wharf.jpg">Gatorfan252525</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+      </figure>
+      <figure>
+        <img src="images/solvang-windmill.jpg" data-backup="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Solvang_%28California%29_007.jpg/1280px-Solvang_%28California%29_007.jpg" onerror="useBackup(this)" loading="lazy" width="1280" height="960" alt="White windmill beside ivy-covered half-timbered buildings in Solvang">
+        <figcaption>A windmill in Solvang
+          <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Solvang_(California)_007.jpg">Américo Toledano</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></figcaption>
+      </figure>
+    </div>
+
+    <div class="detail">
+      <div>
+        <h3>What to do</h3>
+        <ul>
+          <li>Walk Stearns Wharf and State Street, and visit the Old Mission.</li>
+          <li>Look for migrating gray whales from Shoreline Park. Bring binoculars.</li>
+          <li>Try the Danish bakeries and wine tasting rooms in Solvang.</li>
+          <li>See Old Mission Santa Inés, founded in 1804.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Before you go</h3>
+        <ul>
+          <li>Expect mild days, cool water and a chance of rain.</li>
+          <li>The two towns are about 45 minutes apart, so pick one as your base.</li>
+          <li>Leave early on Friday to get ahead of Los Angeles traffic.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drive">
+      <p><strong>Drive to Santa Barbara:</strong> 126 miles, about 2 hr 45 min via I-5 and US-101.</p>
+      <p><strong>Drive to Solvang:</strong> 160 miles, about 3 hr 20 min via US-101.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Distances and times are from Google Maps, checked at midday on Monday, December 28, 2026. Weekend and holiday traffic can take longer.</p>
+    <p>Photos are from Wikimedia Commons under the licenses shown, and some are cropped to fit.</p>
+  </div>
+</footer>
+
+</body>
+</html>
